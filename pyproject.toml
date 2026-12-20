@@ -1,0 +1,25 @@
+[project]
+name = "nqlab"
+version = "0.1.0"
+description = "NQ futures research platform: data, setup detection, backtesting, scoring, automation"
+requires-python = ">=3.12"
+dependencies = [
+    "polars>=1.9",
+    "duckdb>=1.1",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "pandas-market-calendars>=4.4",
+    "plotly>=5.24",
+    "databento>=0.35",
+    "python-dotenv>=1.0",
+    "pytz>=2026.3.post1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

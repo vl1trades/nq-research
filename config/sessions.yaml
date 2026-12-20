@@ -1,0 +1,28 @@
+# All times are local New York time (America/New_York). config.py resolves
+# them to UTC per-date so DST transitions are handled correctly -- never
+# hardcode a UTC offset here.
+timezone: America/New_York
+
+anchors:
+  - name: macro
+    time: "08:30"
+    description: >
+      Scheduled economic data release anchor (CPI, NFP, FOMC, PCE, etc.).
+      Cash index is still closed; volatility arrives in a burst tied to
+      the release rather than to auction dynamics.
+  - name: cash
+    time: "09:30"
+    description: >
+      Equity cash open. Auction dynamics, opening imbalance, gap
+      resolution against the overnight range.
+
+windows:
+  - name: macro_opening_range
+    start: "08:30"
+    end: "08:45"
+  - name: cash_opening_range
+    start: "09:30"
+    end: "09:45"
+  - name: overnight
+    start: "18:00"
+    end: "08:30"
